@@ -23,11 +23,11 @@ SRC_TARGETNAME=Toy
 #SRC_LIBLINE is a fancy way of making the linker work correctly
 ifeq ($(shell uname),Linux)
 	SRC_TARGETEXT=.so
-	SRC_LIBLINE=-shared -Wl,-rpath,. -Wl,--out-implib=$(SRC_OUTDIR)/lib$(SRC_TARGETNAME).a -Wl,--whole-archive $(SRC_OBJFILES) -Wl,--no-whole-archive
+	SRC_LIBLINE=-shared -Wl,-rpath,. -Wl,--whole-archive $(SRC_OBJFILES) -Wl,--no-whole-archive
 	CFLAGS+=-fPIC
 else ifeq ($(shell uname),NetBSD)
 	SRC_TARGETEXT=.so
-	SRC_LIBLINE=-shared -Wl,-rpath,. -Wl,--out-implib=$(SRC_OUTDIR)/lib$(SRC_TARGETNAME).a -Wl,--whole-archive $(SRC_OBJFILES) -Wl,--no-whole-archive
+	SRC_LIBLINE=-shared -Wl,-rpath,. -Wl,--whole-archive $(SRC_OBJFILES) -Wl,--no-whole-archive
 	CFLAGS+=-fPIC
 else ifeq ($(OS),Windows_NT)
 	SRC_TARGETEXT=.dll
