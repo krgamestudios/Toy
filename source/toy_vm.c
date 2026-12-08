@@ -1268,7 +1268,7 @@ void Toy_inheritVM(Toy_VM* parentVM, Toy_VM* subVM) {
 
 	subVM->parentBucketHandle = &parentVM->memoryBucket; //track this to update it later
 
-	subVM->instructionBudget = 0;
+	subVM->instructionBudget = parentVM->instructionBudget;
 	subVM->instructionCounter = 0;
 
 	Toy_resetVM(subVM, true, true);
