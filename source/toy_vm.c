@@ -1091,6 +1091,13 @@ static void processDuplicate(Toy_VM* vm) {
 
 static unsigned int process(Toy_VM* vm) {
 	while(true) {
+		//handle the instruction budget
+		vm->instructionCounter++;
+		if (vm->instructionBudget > 0 && vm->instructionCounter > vm->instructionBudget) {
+			fprintf(stderr, TOY_CC_ERROR "ERROR: Instruction budget %u exceeded, exiting\n" TOY_CC_RESET, vm->instructionBudget);
+			exit(-1);
+		}
+
 		//prep by aligning to the 4-byte word
 		fixAlignment(vm);
 
@@ -1203,7 +1210,7 @@ static unsigned int process(Toy_VM* vm) {
 			case TOY_OPCODE_ERROR:
 			case TOY_OPCODE_EOF:
 				fprintf(stderr, TOY_CC_ERROR "ERROR: Invalid opcode %d found, exiting\n" TOY_CC_RESET, opcode);
-				exit(-1);
+				exit(-1); //URGENT: replace all instances of exit() with a fatal error handler
 		}
 	}
 }
@@ -1247,6 +1254,9 @@ void Toy_initVM(Toy_VM* vm) {
 
 	vm->parentBucketHandle = NULL;
 
+	vm->instructionBudget = 0;
+	vm->instructionCounter = 0;
+
 	Toy_resetVM(vm, true, true);
 }
 
@@ -1257,6 +1267,9 @@ void Toy_inheritVM(Toy_VM* parentVM, Toy_VM* subVM) {
 	subVM->memoryBucket = parentVM->memoryBucket;
 
 	subVM->parentBucketHandle = &parentVM->memoryBucket; //track this to update it later
+
+	subVM->instructionBudget = 0;
+	subVM->instructionCounter = 0;
 
 	Toy_resetVM(subVM, true, true);
 }
@@ -1334,4 +1347,9 @@ Toy_Value Toy_getReturnValueFromVM(Toy_VM* parentVM, Toy_VM* subVM) {
 	else {
 		return TOY_VALUE_FROM_NULL();
 	}
+}
+
+void Toy_setInstructionBudget(Toy_VM* vm, unsigned int budget) {
+	//the instruction budget is useful for preventing accidental hanging when the host is kind of important
+	vm->instructionBudget = budget;
 }

@@ -31,6 +31,8 @@ typedef struct Toy_VM {
 
 	//execution utils
 	unsigned int programCounter;
+	unsigned int instructionBudget;
+	unsigned int instructionCounter;
 
 	//scope - block-level key/value pairs
 	Toy_Scope* scope;
@@ -53,3 +55,6 @@ TOY_API unsigned int Toy_runVM(Toy_VM* vm);
 TOY_API void Toy_freeVM(Toy_VM* vm);
 
 TOY_API Toy_Value Toy_getReturnValueFromVM(Toy_VM* parentVM, Toy_VM* subVM);
+
+//utils
+TOY_API void Toy_setInstructionBudget(Toy_VM* vm, unsigned int budget);

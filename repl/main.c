@@ -56,6 +56,7 @@ typedef struct Settings {
 	const char* script;
 	bool silentPrint;
 	bool silentAssert;
+	unsigned int instructionBudget;
 	unsigned char verbosity; //0 = None, 1 = simple, 2 = extra, 3 = all, 255 = suppress everything
 } Settings;
 
@@ -74,6 +75,7 @@ void helpInfo(int argc, const char* argv[]) {
 	printf("  -f,\t--file script\t\tParse, compile and execute the file then exit.\n");
 	printf("  \t--silent-print\t\tSuppress output from the print keyword.\n");
 	printf("  \t--silent-assert\t\tSuppress output from the assert keyword.\n");
+	printf("  \t--instruction-budget=N\tSet the internal instruction budget, to avoid hanging loops.\n");
 	printf("  -d,\t--verbose\t\tPrint debugging information about the given code.\n");
 	printf("  -dd,\t--verbose-extra\t\tSame as above, but also prints information about the VM's internal state.\n");
 	printf("  -ddd,\t--verbose-all\t\tSame as above, but print all internal information, including incomplete or inaccurate tool data.\n");
@@ -147,6 +149,13 @@ Settings parseSettings(int argc, const char* argv[]) {
 
 		else if (CSTR_MATCH(argv[i], "--silent-assert")) {
 			settings.silentAssert = true;
+		}
+
+		else if (strncmp(argv[i], "--instruction-budget=", 21) == 0) {
+			unsigned int budget = 0;
+			if (sscanf(argv[i], "--instruction-budget=%u", &budget) == 1) {
+				settings.instructionBudget = budget;
+			}
 		}
 
 		else if (CSTR_MATCH(argv[i], "-d") || CSTR_MATCH(argv[i], "--verbose")) {
@@ -389,7 +398,17 @@ int main(int argc, const char* argv[]) {
 		Toy_bindVM(&vm, bytecode, NULL);
 		initStandardLibrary(&vm);
 
+		Toy_setInstructionBudget(&vm, settings.instructionBudget);
+
+		if (settings.verbosity >= 2 && settings.verbosity < 100) {
+			printf(TOY_CC_NOTICE "Instruction budget set to %u\n" TOY_CC_RESET, settings.instructionBudget);
+		}
+
 		Toy_runVM(&vm);
+
+		if (settings.verbosity >= 2 && settings.verbosity < 100) {
+			printf(TOY_CC_NOTICE "Final instruction budget state: %u / %u\n" TOY_CC_RESET, vm.instructionCounter, vm.instructionBudget);
+		}
 
 		//print the debug info
 		if (settings.verbosity >= 1 && settings.verbosity < 100) {
