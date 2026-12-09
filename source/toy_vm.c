@@ -1301,11 +1301,14 @@ void Toy_bindVM(Toy_VM* vm, unsigned char* bytecode, Toy_Scope* parentScope) {
 	}
 
 	//scopes
-	if (vm->scope == NULL) {
+	if (parentScope != NULL) {
 		vm->scope = Toy_pushScope(&vm->memoryBucket, parentScope);
 	}
-	else {
+	else if (vm->scope != NULL) {
 		vm->scope = Toy_pushScope(&vm->memoryBucket, vm->scope);
+	}
+	else {
+		vm->scope = Toy_pushScope(&vm->memoryBucket, NULL);
 	}
 }
 
