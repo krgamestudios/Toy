@@ -20,7 +20,7 @@ I seem to have an odd fascination with game mods and modding in general, despite
 
 [^2]: *What* game exactly, I hadn't considered yet - I'd figure it out when I got there.
 
-How you define simplicity varies from person to person, but I've found that having only one way of doing things not only makes code more consistent and easier to read, but also reduces the number of tools the user has to memorize.
+How you define simplicity varies from person to person, but I've found that having only one way of doing things not only makes code more consistent and easier to read, but also reduces the number of tools the user has to memorise.
 
 Limiting the tools available in the core language was another philosophy here, so you'll find that Toy has significant overlap with other languages that also aim for simplicity - most notably [lua](https://www.lua.org/), though the syntax is closer to other languages like JavaScript.
 
@@ -30,7 +30,7 @@ Toy isn't limited to game engines, but the speed and flexibility required should
 
 This flexibility does have its drawbacks, such as incompatibility with older code, but I decided that it was worth the trade-offs of either rewriting or removing older aspects of the language that are no longer needed[^3]. The API is by definition unstable, but once I exit v2's beta the [semantic versioning](https://semver.org/) will kick in again, so it won't change without notice.
 
-[^3]: One example is the addition of `Toy_adjustParserWorkingDirectory`, because I couldn't for the life of me maintain each script file's directory for the `import` keyword without major cross-cutting changes, so embedding the correct path at the parser stage was the least impactful solution that still irks me.
+[^3]: One example is the addition of `Toy_adjustParserWorkingDirectory`, because I couldn't for the life of me maintain each script file's directory for the `import` keyword without major cross-cutting changes, so embedding the correct path at the parser stage was the least worst solution that still irks me.
 
 ## The Next Bit
 

@@ -142,7 +142,7 @@ FN_RETURN
 **This could work by listing the sources as e.g. "SSSExS" - three stacks and one environment variable loaded onto the stack, then one more stack for a total of four values
 
 Notes:
-	the bytecode of a funtion call would look like:
+	the bytecode of a function call would look like:
 	
 		FN_CALL N [stack|env word]... N [stack|env word]...
 	

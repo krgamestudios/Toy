@@ -47,7 +47,7 @@ Toy_private_EscapeStack* Toy_private_resizeEscapeStack(Toy_private_EscapeStack* 
 
 	//NOTE: the 'next' parameter is handled a bit oddly due to the stack being grafted on long after the escape array was implemented.
 	unsigned int originalCapacity = ptr == NULL ? 0 : ptr->capacity;
-	unsigned int orignalCount = ptr == NULL ? 0 : ptr->count;
+	unsigned int originalCount = ptr == NULL ? 0 : ptr->count;
 
 	ptr = (Toy_private_EscapeStack*)realloc(ptr, capacity * sizeof(Toy_private_EscapeEntry_t) + sizeof(Toy_private_EscapeStack));
 
@@ -58,7 +58,7 @@ Toy_private_EscapeStack* Toy_private_resizeEscapeStack(Toy_private_EscapeStack* 
 
 	ptr->next = next;
 	ptr->capacity = capacity;
-	ptr->count = orignalCount;
+	ptr->count = originalCount;
 
 	return ptr;
 }
@@ -238,7 +238,7 @@ static unsigned int writeInstructionFnInvoke(Toy_Bytecode** mb, Toy_AstFnInvoke 
 
 //used internally
 unsigned char* compileSourceToSubroutine(const char* source, const char* workingDir) {
-	//NOTE: this is a customized internal version of 'Toy_private_makeCodeFromSource' to handle circular references
+	//NOTE: this is a customised internal version of 'Toy_private_makeCodeFromSource' to handle circular references
 	Toy_Bucket* bucket = Toy_allocateBucket(TOY_BUCKET_IDEAL);
 
 	Toy_Lexer lexer;
@@ -1329,7 +1329,7 @@ static unsigned int writeInstructionFnInvoke(Toy_Bytecode** mb, Toy_AstFnInvoke 
 	unsigned int argCount = writeBytecodeFromAst(mb, ast.args);
 
 	if (argCount > 255) {
-		fprintf(stderr, TOY_CC_ERROR "COMPILER ERROR: Invalid function invokation with %d functions arguments (maximum 255)\n" TOY_CC_RESET, (int)argCount);
+		fprintf(stderr, TOY_CC_ERROR "COMPILER ERROR: Invalid function invocation with %d functions arguments (maximum 255)\n" TOY_CC_RESET, (int)argCount);
 		(*mb)->panic = true;
 		return 0;
 	}
@@ -1337,7 +1337,7 @@ static unsigned int writeInstructionFnInvoke(Toy_Bytecode** mb, Toy_AstFnInvoke 
 	unsigned int fnCount = writeBytecodeFromAst(mb, ast.function);
 
 	if (fnCount != 1) {
-		fprintf(stderr, TOY_CC_ERROR "COMPILER ERROR: Invalid function invokation with %d function AST nodes (expected 1)\n" TOY_CC_RESET, (int)fnCount);
+		fprintf(stderr, TOY_CC_ERROR "COMPILER ERROR: Invalid function invocation with %d function AST nodes (expected 1)\n" TOY_CC_RESET, (int)fnCount);
 		(*mb)->panic = true;
 		return 0;
 	}
@@ -1387,7 +1387,7 @@ static unsigned int writeBytecodeFromAst(Toy_Bytecode** mb, Toy_Ast* ast) {
 		return 0;
 	}
 
-	//if an error occured, just exit
+	//if an error occurred, just exit
 	if (mb == NULL || (*mb) == NULL || (*mb)->panic) {
 		return 0;
 	}

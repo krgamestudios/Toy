@@ -5,10 +5,10 @@ Bytecode Format Structure
 	N .jumps size     # the size of the jump table
 	N .param size     # the size of the parameter table
 	N .data size      # the size of data section
-	N .subs size      # the size of subroutine secton
+	N .subs size      # the size of subroutine section
 	.code start        # absolute address of .code;      mandatory
 	.jumps start       # absolute address of .jumps;     omitted if not needed
-	.param start       # absolute addess of .param;      omitted if not needed
+	.param start       # absolute address of .param;      omitted if not needed
 	.data start        # absolute address of .data;      omitted if not needed
 	.subs start        # absolute address of .subs;      omitted if not needed
 	# additional metadata fields can be added later

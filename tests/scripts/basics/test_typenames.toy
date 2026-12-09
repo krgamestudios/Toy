@@ -1,4 +1,4 @@
-//NOTE: typenames are now capitalized, to ensure they don't overlap with variable names
+//NOTE: type names are now capitalised, to ensure they don't overlap with variable names
 
 var bool: Bool = true;
 print bool;

@@ -52,7 +52,7 @@ int test_setup_and_teardown(Toy_Bucket** bucketHandle) {
 			vm.subsCount != 0
 		)
 		{
-			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to setup and teadown Toy_VM, source: %s\n" TOY_CC_RESET, source);
+			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to setup and teardown Toy_VM, source: %s\n" TOY_CC_RESET, source);
 
 			//cleanup and return
 			Toy_freeVM(&vm);
@@ -60,7 +60,7 @@ int test_setup_and_teardown(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//don't run it this time, simply teadown
+		//don't run it this time, simply teardown
 		Toy_freeVM(&vm);
 		free(bytecode);
 	}
@@ -106,7 +106,7 @@ int test_simple_execution(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_freeVM(&vm);
 		free(bytecode);
 	}
@@ -152,7 +152,7 @@ int test_opcode_not_equal(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_freeVM(&vm);
 		free(bytecode);
 	}
@@ -207,7 +207,7 @@ int test_keyword_assert(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetAssertFailureCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -252,7 +252,7 @@ int test_keyword_assert(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetAssertFailureCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -297,7 +297,7 @@ int test_keyword_assert(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetAssertFailureCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -346,7 +346,7 @@ int test_keyword_print(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetPrintCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -391,7 +391,7 @@ int test_keyword_print(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetPrintCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -436,7 +436,7 @@ int test_keyword_print(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetPrintCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -485,7 +485,7 @@ int test_keyword_ifThenElse(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetPrintCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -529,7 +529,7 @@ int test_keyword_ifThenElse(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetPrintCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -574,7 +574,7 @@ int test_keyword_ifThenElse(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetPrintCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -619,7 +619,7 @@ int test_keyword_ifThenElse(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_resetPrintCallback();
 		free(callbackUtilReceived);
 		callbackUtilReceived = NULL;
@@ -674,7 +674,7 @@ int test_scope(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_freeVM(&vm);
 		free(bytecode);
 	}
@@ -720,7 +720,7 @@ int test_scope(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		//teadown
+		//teardown
 		Toy_freeVM(&vm);
 		free(bytecode);
 	}

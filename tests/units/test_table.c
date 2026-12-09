@@ -163,7 +163,7 @@ int test_table_contents_no_expansion(void) {
 			TEST_ENTRY_STATE(5, 65, 8891, 3)
 			)
 		{
-			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data, muiltiple inserts, with collisions\n" TOY_CC_RESET);
+			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data, multiple inserts, with collisions\n" TOY_CC_RESET);
 			Toy_freeTable(table);
 			return -1;
 		}
@@ -195,7 +195,7 @@ int test_table_contents_no_expansion(void) {
 
 			)
 		{
-			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data, muiltiple inserts, with collisions, modulo wrap\n" TOY_CC_RESET);
+			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data, multiple inserts, with collisions, modulo wrap\n" TOY_CC_RESET);
 			Toy_freeTable(table);
 			return -1;
 		}
@@ -257,7 +257,7 @@ int test_table_contents_no_expansion(void) {
 			TEST_ENTRY_STATE(2, 35, 8891, 1)
 			)
 		{
-			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data, muiltiple inserts, with collisions, modulo wrap, psl overlap\n" TOY_CC_RESET);
+			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data, multiple inserts, with collisions, modulo wrap, psl overlap\n" TOY_CC_RESET);
 			Toy_freeTable(table);
 			return -1;
 		}
@@ -290,7 +290,7 @@ int test_table_contents_no_expansion(void) {
 			TEST_ENTRY_STATE(1, 35, 8891, 0)
 			)
 		{
-			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data, muiltiple inserts, with collisions, modulo wrap, psl overlap, psl shift\n" TOY_CC_RESET);
+			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data, multiple inserts, with collisions, modulo wrap, psl overlap, psl shift\n" TOY_CC_RESET);
 			Toy_freeTable(table);
 			return -1;
 		}
@@ -452,7 +452,7 @@ int test_table_contents_with_expansions(void) {
 			TEST_ENTRY_STATE(20, 7, 42, 1)
 			)
 		{
-			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data after expansion, muiltiple inserts, with collisions\n" TOY_CC_RESET);
+			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data after expansion, multiple inserts, with collisions\n" TOY_CC_RESET);
 			Toy_freeTable(table);
 			return -1;
 		}
@@ -521,7 +521,7 @@ int test_table_contents_with_expansions(void) {
 			TEST_ENTRY_STATE(8, 1, 42, 1)
 			)
 		{
-			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data after expansion, muiltiple inserts, with collisions, modulo wrap\n" TOY_CC_RESET);
+			fprintf(stderr, TOY_CC_ERROR "ERROR: Unrecognized state from table data after expansion, multiple inserts, with collisions, modulo wrap\n" TOY_CC_RESET);
 			Toy_freeTable(table);
 			return -1;
 		}

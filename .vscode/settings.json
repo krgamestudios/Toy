@@ -78,5 +78,19 @@
 			"background": "#00A000",
 			"opacity": 0,
 		},
-	}
+	},
+	"cSpell.language": "en-AU",
+	"cSpell.ignorePaths": [
+		".git",
+		".vscode",
+		"**/makefile"
+	],
+	"cSpell.words": [
+		"kayne",
+		"ruse",
+		"krgamestudios",
+		"pangram",
+		"neckbeard",
+		"thequickbrownfoxjumpedoverthelazydog"
+	]
 }

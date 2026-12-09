@@ -65,4 +65,4 @@ TOY_API unsigned char* Toy_compileToBytecode(Toy_Ast* ast);
 // [ ] Extract Subroutines & Imports
 // [ ] Folding Constant Literals
 // [ ] Extra Block Reduction
-// [ ] Dead Path Elmination
+// [ ] Dead Path Elimination

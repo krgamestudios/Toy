@@ -820,7 +820,7 @@ int test_precedence(Toy_Bucket** bucketHandle) {
 		}
 	}
 
-	//test left-recrusive precedence
+	//test left-recursive precedence
 	{
 		Toy_Ast* ast = makeAstFromSource(bucketHandle, "1 + 2 + 3 + 4 + 5 + 6;");
 

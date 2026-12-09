@@ -225,7 +225,7 @@ static Toy_Token makeIntegerOrFloat(Toy_Lexer* lexer) {
 	return token;
 }
 
-static bool isEscapableCharacter(char c) {
+static bool isEscapeCharacter(char c) {
 	switch (c) {
 		case 'n':
 		case 't':
@@ -246,7 +246,7 @@ static Toy_Token makeString(Toy_Lexer* lexer, char terminator) {
 		}
 
 		//skip escaped control characters
-		if (peek(lexer) == '\\' && isEscapableCharacter(peekNext(lexer))) {
+		if (peek(lexer) == '\\' && isEscapeCharacter(peekNext(lexer))) {
 			advance(lexer);
 			advance(lexer);
 			continue;
@@ -282,7 +282,7 @@ static Toy_Token makeKeywordOrName(Toy_Lexer* lexer) {
 
 	//scan for a keyword
 	for (int i = 0; keywordTuples[i].keyword; i++) {
-		//WONTFIX: could squeeze miniscule performance gain from this, but ROI isn't worth it
+		//WONTFIX: could squeeze minuscule performance gain from this, but ROI isn't worth it
 		if (strlen(keywordTuples[i].keyword) == (lexer->current - lexer->start) && !strncmp(keywordTuples[i].keyword, &lexer->source[lexer->start], lexer->current - lexer->start)) {
 			//make token (keyword)
 			Toy_Token token;

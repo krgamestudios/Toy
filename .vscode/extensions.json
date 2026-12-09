@@ -1,5 +1,7 @@
 {
 	"recommendations": [
-		"FanaticPythoner.better-todo-tree"
+		"FanaticPythoner.better-todo-tree",
+		"streetsidesoftware.code-spell-checker",
+		"streetsidesoftware.code-spell-checker-australian-english"
 	]
 }

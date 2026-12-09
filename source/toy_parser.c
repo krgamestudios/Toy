@@ -748,9 +748,9 @@ static Toy_AstFlag invoke(Toy_Bucket** bucketHandle, Toy_Parser* parser, Toy_Ast
 	consume(parser, TOY_TOKEN_OPERATOR_PAREN_RIGHT, "Expected ')' at the end of argument list");
 
 	//finally, emit the call as an Ast
-	Toy_private_emitAstFunctionInvokation(bucketHandle, rootHandle, args);
+	Toy_private_emitAstFunctionInvocation(bucketHandle, rootHandle, args);
 
-	return TOY_AST_FLAG_INVOKATION;
+	return TOY_AST_FLAG_INVOCATION;
 }
 
 static Toy_AstFlag attribute(Toy_Bucket** bucketHandle, Toy_Parser* parser, Toy_Ast** rootHandle) {

@@ -41,7 +41,7 @@ Toy_Value Toy_private_handleStringAttributes(Toy_VM* vm, Toy_Value compound, Toy
 	}
 	else if (MATCH_VALUE_AND_CSTRING(attribute, "asCapitalized")) {
 		char* buffer = Toy_getStringRaw(TOY_VALUE_AS_STRING(compound));
-		buffer[0] = toupper(buffer[0]); //only applies toteh first character
+		buffer[0] = toupper(buffer[0]); //only applies to the first character
 		Toy_String* str = Toy_createStringLength(&vm->memoryBucket, buffer, strlen(buffer));
 		free(buffer);
 		return TOY_VALUE_FROM_STRING(str);
@@ -186,7 +186,7 @@ static int quicksortRawData(Toy_Value* data, unsigned int count, unsigned int pi
 	//base case
 	if (count <= 1) return 0;
 	if (count == 2) {
-		//a one-line check is all thats needed
+		//a one-line check is all that's needed
 		int out = 0;
 
 		*lhs = TOY_REFERENCE_FROM_POINTER(&data[0]);
@@ -331,7 +331,7 @@ static void attr_arraySort(Toy_VM* vm, Toy_FunctionNative* self) {
 	}
 
 	//get the two parameters and declare them as references to values (which we can mess with for speed & efficiency)
-	Toy_Value lhs = TOY_VALUE_FROM_NULL(); //NOTE: yes, this means this quicksort can't be parallelized, but idc
+	Toy_Value lhs = TOY_VALUE_FROM_NULL(); //NOTE: yes, this means this quicksort can't be parallelised, but idc
 	{
 		const char* cstr = ((char*)(subVM.code + subVM.dataAddr)) + ((unsigned int*)(subVM.code + subVM.paramAddr))[0];
 		Toy_ValueType paramType = (Toy_ValueType)(((unsigned int*)(subVM.code + subVM.paramAddr))[1]);

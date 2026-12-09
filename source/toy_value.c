@@ -52,7 +52,7 @@ unsigned int Toy_hashValue(Toy_Value value) {
 			return Toy_hashString(value.as.string);
 
 		case TOY_VALUE_ARRAY: {
-			//since array internals can change, recalc the hash each time it's needed
+			//since array internals can change, recalculate the hash each time it's needed
 			Toy_Array* ptr = value.as.array;
 			unsigned int hash = 0;
 
@@ -64,7 +64,7 @@ unsigned int Toy_hashValue(Toy_Value value) {
 		}
 
 		case TOY_VALUE_TABLE: {
-			//since table internals can change, recalc the hash each time it's needed
+			//since table internals can change, recalculate the hash each time it's needed
 			Toy_Table* ptr = value.as.table;
 			unsigned int hash = 0;
 
