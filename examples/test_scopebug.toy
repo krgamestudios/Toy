@@ -1,0 +1,14 @@
+//An issue raised by @ThomasAdam
+
+//This seems to resemble tally, yet something isn't working as expected
+
+fn makeFoo() {
+    var captured = [12];
+    fn read() {
+        return captured[0];
+    }
+    return read;
+}
+
+var foo = makeFoo();
+assert foo() == 12;

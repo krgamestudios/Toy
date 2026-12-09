@@ -1,0 +1,14 @@
+//test_callbacks.toy
+import "test_cow.toy" as load_cow;
+var cow = load_cow();
+var saved = ["message": "retained module"];
+ 
+fn start() {
+	fn later() {
+		print saved["message"];
+		cow["stop"]();
+	}
+	cow["after"](0, later);
+}
+ 
+return ["start": start];

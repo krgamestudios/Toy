@@ -1,0 +1,5 @@
+//test_root.toy
+import "test_callbacks.toy" as load_callbacks;
+var callbacks = load_callbacks();
+callbacks["start"]();
+callbacks = null;
