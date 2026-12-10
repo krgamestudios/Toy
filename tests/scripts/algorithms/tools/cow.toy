@@ -1,0 +1,14 @@
+//emulate some example tools
+fn stop() {
+	print "stop";
+}
+
+fn after(a, b) {
+	if (a) a();
+	if (b) b();
+}
+
+return [
+	"stop": stop,
+	"after": after,
+];

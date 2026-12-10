@@ -245,7 +245,7 @@ static void processAssignCompound(Toy_VM* vm) {
 		}
 
 		//in the event of a certain subset of types, create references instead (these should only exist on the stack)
-		if (TOY_VALUE_IS_REFERENCE(*valuePtr) || TOY_VALUE_IS_ARRAY(*valuePtr) || TOY_VALUE_IS_TABLE(*valuePtr) || TOY_VALUE_IS_FUNCTION(*valuePtr)) {
+		if (TOY_VALUE_IS_REFERENCE(*valuePtr) || TOY_VALUE_IS_ARRAY(*valuePtr) || TOY_VALUE_IS_TABLE(*valuePtr) || TOY_VALUE_IS_FUNCTION(*valuePtr) || TOY_VALUE_IS_OPAQUE(*valuePtr)) {
 			target = TOY_REFERENCE_FROM_POINTER(valuePtr);
 		}
 		else {
@@ -335,7 +335,7 @@ static void processAccess(Toy_VM* vm) {
 	}
 
 	//in the event of a certain subset of types, create references instead (these should only exist on the stack)
-	if (TOY_VALUE_IS_ARRAY(*valuePtr) || TOY_VALUE_IS_TABLE(*valuePtr) || TOY_VALUE_IS_FUNCTION(*valuePtr) || TOY_VALUE_IS_OPAQUE(*valuePtr) || TOY_VALUE_IS_REFERENCE(*valuePtr)) {
+	if (TOY_VALUE_IS_REFERENCE(*valuePtr) || TOY_VALUE_IS_ARRAY(*valuePtr) || TOY_VALUE_IS_TABLE(*valuePtr) || TOY_VALUE_IS_FUNCTION(*valuePtr) || TOY_VALUE_IS_OPAQUE(*valuePtr)) {
 		Toy_Value ref = TOY_REFERENCE_FROM_POINTER(valuePtr);
 		Toy_pushStack(&vm->stack, ref);
 	}
@@ -697,6 +697,13 @@ static unsigned int processReturn(Toy_VM* vm) {
 	//the values to be returned are waiting on the stack
 	unsigned int resultCount = (unsigned int)READ_BYTE(vm);
 	fixAlignment(vm);
+
+	//replace reference values with copies, so 'Toy_getReturnValueFromVM' can extract and copy the result cleanly
+	for (unsigned int i = 0; i < resultCount; i++) {
+		if (vm->stack->count > i && TOY_VALUE_IS_REFERENCE(vm->stack->data[vm->stack->count-1-i])) {
+			vm->stack->data[vm->stack->count-1-i] = Toy_copyValue(&vm->memoryBucket, vm->stack->data[vm->stack->count-1-i]);
+		}
+	}
 
 	return resultCount;
 }

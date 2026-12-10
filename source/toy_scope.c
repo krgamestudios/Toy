@@ -136,20 +136,21 @@ Toy_Scope* Toy_popScope(Toy_Scope* scope) {
 		return NULL;
 	}
 
+	Toy_Scope* next = scope->next;
 	Toy_private_decrementScopeRefCount(scope);
 
-	//clean up this scope's members
-	for (unsigned int i = 0; i < scope->capacity; i++) {
-		if (scope->data[i].key != NULL) {
-			Toy_freeString(scope->data[i].key);
-			Toy_freeValue(scope->data[i].value);
+	if (scope->refCount <= 0) {
+		//clean up this scope's members
+		for (unsigned int i = 0; i < scope->capacity; i++) {
+			if (scope->data[i].key != NULL) {
+				Toy_freeString(scope->data[i].key);
+				Toy_freeValue(scope->data[i].value);
+			}
 		}
+		Toy_releaseBucketPartition((unsigned char*)scope->data);
+		Toy_releaseBucketPartition((void*)scope);
 	}
-	Toy_releaseBucketPartition((unsigned char*)scope->data);
 
-	//release this scope and return
-	Toy_Scope* next = scope->next;
-	Toy_releaseBucketPartition((void*)scope);
 	return next;
 }
 

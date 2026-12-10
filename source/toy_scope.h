@@ -50,7 +50,7 @@ void Toy_private_decrementScopeRefCount(Toy_Scope* scope);
 #define TOY_SCOPE_EXPANSION_RATE 2
 #endif
 
-//expand when the contents passes a certain percentage (80%) of the capacity
+//expand when the contents passes a certain percentage of the capacity
 #ifndef TOY_SCOPE_EXPANSION_THRESHOLD
 #define TOY_SCOPE_EXPANSION_THRESHOLD 0.7f
 #endif

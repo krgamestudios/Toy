@@ -1,0 +1,25 @@
+//This issue was originally raised by @ThomasAdam
+
+fn makeFoo() {
+    var captured = [12];
+    fn read() {
+        return captured[0];
+    }
+    return read;
+}
+
+var foo = makeFoo();
+assert foo() == 12;
+
+
+//play around with the callbacks
+import "tools/callbacks.toy" as load_callbacks;
+
+var callbacks = load_callbacks();
+callbacks["start"]();
+
+callbacks = null;
+
+//expected output is "retained module" / "stop"
+
+//BUG: This script has a memory leak, its not clear whats causing it

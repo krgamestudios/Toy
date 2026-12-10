@@ -31,7 +31,7 @@ typedef struct Toy_VM {
 
 	//execution utils
 	unsigned int programCounter;
-	unsigned int instructionBudget;
+	unsigned int instructionBudget; //BUG: Instruction budgets aren't returned to the parent VMs
 	unsigned int instructionCounter;
 
 	//scope - block-level key/value pairs
