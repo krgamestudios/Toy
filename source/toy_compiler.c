@@ -974,6 +974,8 @@ static unsigned int writeInstructionReturn(Toy_Bytecode** mb, Toy_AstReturn ast)
 	EMIT_BYTE(mb, code,0);
 	EMIT_BYTE(mb, code,0);
 
+	EMIT_INT(mb, code, (*mb)->currentScopeDepth);
+
 	return retCount;
 }
 
@@ -1540,11 +1542,13 @@ static void writeBytecodeBody(Toy_Bytecode* mb, Toy_Ast* ast) {
 	writeBytecodeFromAst(&mb, ast);
 
 	//append an extra return if needed
-	if (mb->codeCount < 4 || mb->code[mb->codeCount - 4] != TOY_OPCODE_RETURN) { //if empty or no return statement
+	if (mb->codeCount < 8 || mb->code[mb->codeCount - 8] != TOY_OPCODE_RETURN) { //if empty or no return statement
 		EMIT_BYTE(&mb, code, TOY_OPCODE_RETURN); //end terminator
 		EMIT_BYTE(&mb, code, 0); //4-byte alignment
 		EMIT_BYTE(&mb, code, 0);
 		EMIT_BYTE(&mb, code, 0);
+
+		EMIT_INT(&mb, code, mb->currentScopeDepth);
 	}
 }
 

@@ -299,8 +299,8 @@ int inspect_instruction(unsigned char* bytecode, unsigned int pc, unsigned int j
 			return 4;
 
 		case TOY_OPCODE_RETURN:
-			printf(MARKER "Keyword RETURN (%u)\n", MARKER_VALUE(pc, unsigned char), bytecode[pc + 1]);
-			return 4;
+			printf(MARKER "Keyword RETURN (%u stack values, popping %u scopes)\n", MARKER_VALUE(pc, unsigned char), bytecode[pc + 1], bytecode[pc + 4]);
+			return 8;
 
 		case TOY_OPCODE_JUMP:
 			printf(MARKER  TOY_CC_NOTICE "JUMP %s%s (%s%d) (GOTO %u)\n" TOY_CC_RESET, MARKER_VALUE(pc, unsigned char),

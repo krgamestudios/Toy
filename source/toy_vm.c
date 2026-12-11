@@ -705,6 +705,13 @@ static unsigned int processReturn(Toy_VM* vm) {
 		}
 	}
 
+	fixAlignment(vm);
+
+	unsigned int scopeDepth = (unsigned int)READ_INT(vm);
+	for (unsigned int i = 0; i < scopeDepth; i++) {
+		vm->scope = Toy_popScope(vm->scope); //BUGFIX: for returning from within multiple scopes
+	}
+
 	return resultCount;
 }
 

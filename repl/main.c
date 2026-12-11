@@ -265,7 +265,8 @@ int repl(const char* filepath, unsigned char verbosity) {
 		}
 		else {
 			Toy_bindVM(&vm, bytecode, NULL);
-		}
+			vm.scope = Toy_popScope(vm.scope); //BUGFIX: hacky fix, wastes too much memory but at least the repl works
+		} //TODO: the repl needs tests too
 
 		//run
 		Toy_runVM(&vm);

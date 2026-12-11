@@ -9,6 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+//TODO: I need a better testing tool, checking byte-for-byte is killing me
+
 //tests
 int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 	//simple test to ensure the header looks right with an empty ast
@@ -23,7 +25,7 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 28 || //total size
+		if ((ptr++)[0] != 32 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -40,7 +42,9 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		if (*((unsigned char*)(buffer + 24)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 25)) != 0 ||
 			*((unsigned char*)(buffer + 26)) != 0 ||
-			*((unsigned char*)(buffer + 27)) != 0
+			*((unsigned char*)(buffer + 27)) != 0 ||
+
+			*((unsigned int*)(buffer + 28)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, ast: PASS\n" TOY_CC_RESET);
@@ -71,7 +75,7 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 28 || //total size
+		if ((ptr++)[0] != 32 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -88,7 +92,9 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		if (*((unsigned char*)(buffer + 24)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 25)) != 0 ||
 			*((unsigned char*)(buffer + 26)) != 0 ||
-			*((unsigned char*)(buffer + 27)) != 0
+			*((unsigned char*)(buffer + 27)) != 0 ||
+
+			*((unsigned int*)(buffer + 28)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -119,7 +125,7 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 36 || //total size
+		if ((ptr++)[0] != 40 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -146,7 +152,9 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 32)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 33)) != 0 ||
 			*((unsigned char*)(buffer + 34)) != 0 ||
-			*((unsigned char*)(buffer + 35)) != 0
+			*((unsigned char*)(buffer + 35)) != 0 ||
+
+			*((unsigned int*)(buffer + 36)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -177,7 +185,7 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 36 || //total size
+		if ((ptr++)[0] != 40 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -204,7 +212,9 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 32)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 33)) != 0 ||
 			*((unsigned char*)(buffer + 34)) != 0 ||
-			*((unsigned char*)(buffer + 35)) != 0
+			*((unsigned char*)(buffer + 35)) != 0 ||
+
+			*((unsigned int*)(buffer + 36)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -235,7 +245,7 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 40 || //total size
+		if ((ptr++)[0] != 44 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -264,7 +274,9 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 36)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 37)) != 0 ||
 			*((unsigned char*)(buffer + 38)) != 0 ||
-			*((unsigned char*)(buffer + 39)) != 0
+			*((unsigned char*)(buffer + 39)) != 0 ||
+
+			*((unsigned int*)(buffer + 40)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -295,7 +307,7 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 40 || //total size
+		if ((ptr++)[0] != 44 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -324,7 +336,9 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 36)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 37)) != 0 ||
 			*((unsigned char*)(buffer + 38)) != 0 ||
-			*((unsigned char*)(buffer + 39)) != 0
+			*((unsigned char*)(buffer + 39)) != 0 ||
+
+			*((unsigned int*)(buffer + 40)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -355,7 +369,7 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 		//check header
 		int* header = (int*)buffer;
 
-		if (header[0] != 68 || //total size
+		if (header[0] != 72 || //total size
 			header[1] != 4 || //jump size
 			header[2] != 0 || //param size
 			header[3] != 16 || //data size
@@ -363,8 +377,8 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 
 			// header[??] != ?? || //params address
 			header[5] != 32 || //code address
-			header[6] != 48 || //jump address
-			header[7] != 52 || //data address
+			header[6] != 52 || //jump address
+			header[7] != 56 || //data address
 			// header[??] != ?? || //subs address
 
 			false)
@@ -396,7 +410,9 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(code + 12)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(code + 13)) != 0 ||
 			*((unsigned char*)(code + 14)) != 0 ||
-			*((unsigned char*)(code + 15)) != 0
+			*((unsigned char*)(code + 15)) != 0 ||
+
+			*((unsigned int*)(buffer + 16)) != 0
 			)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -406,7 +422,7 @@ int test_compiler_expressions(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		unsigned char* jumps = code + 16;
+		unsigned char* jumps = code + 20;
 
 		//check jumps
 		if (
@@ -467,7 +483,7 @@ int test_compiler_binary(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 52 || //total size
+		if ((ptr++)[0] != 56 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -506,7 +522,9 @@ int test_compiler_binary(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 48)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 49)) != 0 ||
 			*((unsigned char*)(buffer + 50)) != 0 ||
-			*((unsigned char*)(buffer + 51)) != 0
+			*((unsigned char*)(buffer + 51)) != 0 ||
+
+			*((unsigned int*)(buffer + 52)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -537,7 +555,7 @@ int test_compiler_binary(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 52 || //total size
+		if ((ptr++)[0] != 56 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -576,7 +594,9 @@ int test_compiler_binary(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 48)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 49)) != 0 ||
 			*((unsigned char*)(buffer + 50)) != 0 ||
-			*((unsigned char*)(buffer + 51)) != 0
+			*((unsigned char*)(buffer + 51)) != 0 ||
+
+			*((unsigned int*)(buffer + 52)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -607,7 +627,7 @@ int test_compiler_binary(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 52 || //total size
+		if ((ptr++)[0] != 56 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -646,7 +666,9 @@ int test_compiler_binary(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 48)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 49)) != 0 ||
 			*((unsigned char*)(buffer + 50)) != 0 ||
-			*((unsigned char*)(buffer + 51)) != 0
+			*((unsigned char*)(buffer + 51)) != 0 ||
+
+			*((unsigned int*)(buffer + 52)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -677,7 +699,7 @@ int test_compiler_binary(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 76 || //total size
+		if ((ptr++)[0] != 80 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -742,7 +764,9 @@ int test_compiler_binary(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 72)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 73)) != 0 ||
 			*((unsigned char*)(buffer + 74)) != 0 ||
-			*((unsigned char*)(buffer + 75)) != 0
+			*((unsigned char*)(buffer + 75)) != 0 ||
+
+			*((unsigned int*)(buffer + 76)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -777,7 +801,7 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 36 || //total size
+		if ((ptr++)[0] != 40 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -804,7 +828,9 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 32)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 33)) != 0 ||
 			*((unsigned char*)(buffer + 34)) != 0 ||
-			*((unsigned char*)(buffer + 35)) != 0
+			*((unsigned char*)(buffer + 35)) != 0 ||
+
+			*((unsigned int*)(buffer + 36)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -835,7 +861,7 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 40 || //total size
+		if ((ptr++)[0] != 44 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -867,7 +893,9 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 36)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 37)) != 0 ||
 			*((unsigned char*)(buffer + 38)) != 0 ||
-			*((unsigned char*)(buffer + 39)) != 0
+			*((unsigned char*)(buffer + 39)) != 0 ||
+
+			*((unsigned int*)(buffer + 40)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -898,15 +926,15 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 76 || //total size
+		if ((ptr++)[0] != 80 || //total size
 			(ptr++)[0] != 4 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 12 || //data count
 			(ptr++)[0] != 0 || //subs count
 
 			(ptr++)[0] != 32 || //code addr
-			(ptr++)[0] != 60 || //jump addr
-			(ptr++)[0] != 64 || //data addr
+			(ptr++)[0] != 64 || //jump addr
+			(ptr++)[0] != 68 || //data addr
 
 			//header size: 32
 
@@ -952,11 +980,13 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 58)) != 0 ||
 			*((unsigned char*)(buffer + 59)) != 0 ||
 
+			*((unsigned int*)(buffer + 60)) != 0 ||
+
 			//jump region
-			*((int*)(buffer + 60)) != 0 ||
+			*((int*)(buffer + 64)) != 0 ||
 
 			//data region (strings begin at 4-byte words)
-			strcmp((char*)(buffer + 64), "hello world") != 0 ||
+			strcmp((char*)(buffer + 68), "hello world") != 0 ||
 
 			false)
 		{
@@ -988,15 +1018,15 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 116 || //total size
+		if ((ptr++)[0] != 120 || //total size
 			(ptr++)[0] != 8 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 28 || //data count
 			(ptr++)[0] != 0 || //subs count
 
 			(ptr++)[0] != 32 || //code addr
-			(ptr++)[0] != 80 || //jump addr
-			(ptr++)[0] != 88 || //data addr
+			(ptr++)[0] != 84 || //jump addr
+			(ptr++)[0] != 92 || //data addr
 
 			//header size: 32
 
@@ -1063,14 +1093,16 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 78)) != 0 ||
 			*((unsigned char*)(buffer + 79)) != 0 ||
 
+			*((unsigned int*)(buffer + 80)) != 0 ||
+
 			//jump region
-			*((int*)(buffer + 80)) != 0 ||
-			*((int*)(buffer + 84)) != 12 ||
+			*((int*)(buffer + 84)) != 0 ||
+			*((int*)(buffer + 88)) != 12 ||
 
 			//data region (strings begin at 4-byte words)
-			strcmp((char*)(buffer + 88), "hello world") != 0 ||
+			strcmp((char*)(buffer + 92), "hello world") != 0 ||
 
-			strcmp((char*)(buffer + 100), "goodbye world") != 0 ||
+			strcmp((char*)(buffer + 104), "goodbye world") != 0 ||
 
 			false)
 		{
@@ -1102,7 +1134,7 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 40 || //total size
+		if ((ptr++)[0] != 44 || //total size
 			(ptr++)[0] != 0 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 0 || //data count
@@ -1128,7 +1160,9 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 36)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 37)) != 0 ||
 			*((unsigned char*)(buffer + 38)) != 0 ||
-			*((unsigned char*)(buffer + 39)) != 0
+			*((unsigned char*)(buffer + 39)) != 0 ||
+
+			*((unsigned int*)(buffer + 40)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -1159,7 +1193,7 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 		//check header
 		int* header = (int*)buffer;
 
-		if (header[0] != 64 || //total size
+		if (header[0] != 68 || //total size
 			header[1] != 4 || //jumps size
 			header[2] != 0 || //param size
 			header[3] != 8 || //data size
@@ -1167,8 +1201,8 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 
 			// header[??] != ?? || //params address
 			header[5] != 32 || //code address
-			header[6] != 52 || //jump address
-			header[7] != 56 || //data address
+			header[6] != 56 || //jump address
+			header[7] != 60 || //data address
 			// header[??] != ?? || //subs address
 
 			false)
@@ -1204,6 +1238,8 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(code + 18)) != 0 ||
 			*((unsigned char*)(code + 19)) != 0 ||
 
+			*((unsigned int*)(code + 20)) != 0 ||
+
 			false)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -1213,7 +1249,7 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		unsigned char* jumps = code + 20;
+		unsigned char* jumps = code + 24;
 
 		//check jumps
 		if (
@@ -1266,7 +1302,7 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 		//check header
 		int* header = (int*)buffer;
 
-		if (header[0] != 64 || //total size
+		if (header[0] != 68 || //total size
 			header[1] != 4 || //jump size
 			header[2] != 0 || //param size
 			header[3] != 8 || //data size
@@ -1274,8 +1310,8 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 
 			// header[??] != ?? || //params address
 			header[5] != 32 || //code address
-			header[6] != 52 || //jump address
-			header[7] != 56 || //data address
+			header[6] != 56 || //jump address
+			header[7] != 60 || //data address
 			// header[??] != ?? || //subs address
 
 			false)
@@ -1311,6 +1347,8 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(code + 18)) != 0 ||
 			*((unsigned char*)(code + 19)) != 0 ||
 
+			*((unsigned int*)(code + 20)) != 0 ||
+
 			false)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
@@ -1320,7 +1358,7 @@ int test_compiler_keywords(Toy_Bucket** bucketHandle) {
 			return -1;
 		}
 
-		unsigned char* jumps = code + 20;
+		unsigned char* jumps = code + 24;
 
 		//check jumps
 		if (
@@ -1377,14 +1415,15 @@ int test_compiler_string_reuse(Toy_Bucket** bucketHandle) {
 		//check header
 		int* ptr = (int*)buffer;
 
-		if ((ptr++)[0] != 108 || //total size
+		if ((ptr++)[0] != 112 || //total size
 			(ptr++)[0] != 12 || //jump count
 			(ptr++)[0] != 0 || //param count
 			(ptr++)[0] != 28 || //data count
 			(ptr++)[0] != 0 || //subs count
+
 			(ptr++)[0] != 32 || //code addr
-			(ptr++)[0] != 68 || //jumps addr
-			(ptr++)[0] != 80 || //data addr
+			(ptr++)[0] != 72 || //jumps addr
+			(ptr++)[0] != 84 || //data addr
 			false) //terminator
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to reuse strings in bytecode header, source: %s\n" TOY_CC_RESET, source);
@@ -1426,7 +1465,9 @@ int test_compiler_string_reuse(Toy_Bucket** bucketHandle) {
 			*((unsigned char*)(buffer + 64)) != TOY_OPCODE_RETURN ||
 			*((unsigned char*)(buffer + 65)) != 0 ||
 			*((unsigned char*)(buffer + 66)) != 0 ||
-			*((unsigned char*)(buffer + 67)) != 0
+			*((unsigned char*)(buffer + 67)) != 0 ||
+
+			*((unsigned int*)(buffer + 68)) != 0
 		)
 		{
 			fprintf(stderr, TOY_CC_ERROR "ERROR: failed to produce the expected bytecode code, source: %s\n" TOY_CC_RESET, source);
