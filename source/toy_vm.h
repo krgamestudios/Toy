@@ -58,3 +58,4 @@ TOY_API Toy_Value Toy_getReturnValueFromVM(Toy_VM* parentVM, Toy_VM* subVM);
 
 //utils
 TOY_API void Toy_setInstructionBudget(Toy_VM* vm, unsigned int budget);
+TOY_API Toy_Value Toy_runFunctionWithVM(Toy_VM* vm, union Toy_Function_t* fn);

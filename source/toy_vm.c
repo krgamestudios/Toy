@@ -1363,3 +1363,18 @@ void Toy_setInstructionBudget(Toy_VM* vm, unsigned int budget) {
 	//the instruction budget is useful for preventing accidental hanging when the host is kind of important
 	vm->instructionBudget = budget;
 }
+
+Toy_Value Toy_runFunctionWithVM(Toy_VM* vm, Toy_Function* fn) {
+	Toy_bindVM(vm, fn->bytecode.code, fn->bytecode.parentScope);
+
+	unsigned char resultCount = Toy_runVM(vm);
+	Toy_Value result = TOY_VALUE_FROM_NULL();
+
+	if (resultCount > 0) {
+		result = Toy_popStack(&vm->stack);
+	}
+
+	Toy_resetVM(vm, true, false);
+
+	return result;
+}

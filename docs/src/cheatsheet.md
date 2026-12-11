@@ -168,6 +168,7 @@ TOY_API unsigned int Toy_runVM(Toy_VM* vm);
 TOY_API void Toy_freeVM(Toy_VM* vm);
 TOY_API Toy_Value Toy_getReturnValueFromVM(Toy_VM* parentVM, Toy_VM* subVM);
 TOY_API void Toy_setInstructionBudget(Toy_VM* vm, unsigned int budget);
+TOY_API Toy_Value Toy_runFunctionWithVM(Toy_VM* vm, union Toy_Function_t* fn);
 ```
 
 ## Standard Library
