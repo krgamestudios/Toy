@@ -10,3 +10,5 @@ fn almostEmpty() {
 fn notEmpty() {
 	return 42;
 }
+
+if (0) return false;

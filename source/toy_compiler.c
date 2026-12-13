@@ -1541,15 +1541,13 @@ static void writeBytecodeBody(Toy_Bytecode* mb, Toy_Ast* ast) {
 
 	writeBytecodeFromAst(&mb, ast);
 
-	//append an extra return if needed
-	if (mb->codeCount < 8 || mb->code[mb->codeCount - 8] != TOY_OPCODE_RETURN) { //if empty or no return statement
-		EMIT_BYTE(&mb, code, TOY_OPCODE_RETURN); //end terminator
-		EMIT_BYTE(&mb, code, 0); //4-byte alignment
-		EMIT_BYTE(&mb, code, 0);
-		EMIT_BYTE(&mb, code, 0);
+	//BUGFIX: append an extra return to ensure the VM doesn't escape the end of the code section
+	EMIT_BYTE(&mb, code, TOY_OPCODE_RETURN); //end terminator
+	EMIT_BYTE(&mb, code, 0); //4-byte alignment
+	EMIT_BYTE(&mb, code, 0);
+	EMIT_BYTE(&mb, code, 0);
 
-		EMIT_INT(&mb, code, mb->currentScopeDepth);
-	}
+	EMIT_INT(&mb, code, mb->currentScopeDepth);
 }
 
 static unsigned char* collateBytecodeBody(Toy_Bytecode* mb) {
