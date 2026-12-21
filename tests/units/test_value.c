@@ -608,7 +608,9 @@ int main(void) {
 	}
 
 	//WARN: Testing references not implemented
+	printf(TOY_CC_WARN "WIP test not yet implemented: %s\n" TOY_CC_RESET, "references");
 	//WARN: Testing opaques not implemented
+	printf(TOY_CC_WARN "WIP test not yet implemented: %s\n" TOY_CC_RESET, "opaques");
 
 	return total;
 }

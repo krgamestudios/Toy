@@ -56,7 +56,7 @@ int main(void) {
 	//run each test set, returning the total errors given
 	int total = 0, res = 0;
 
-	//TODO: Toy_setInstructionBudget
+	//WARN: Testing 'Toy_setInstructionBudget' not yet implemented
 
 	{
 		res = test_runFunctionWithVM();
