@@ -35,6 +35,7 @@ const Toy_KeywordTypeTuple keywordTuples[] = {
 	{TOY_TOKEN_KEYWORD_CONTINUE, "continue"},
 	{TOY_TOKEN_KEYWORD_DO, "do"},
 	{TOY_TOKEN_KEYWORD_ELSE, "else"},
+	{TOY_TOKEN_KEYWORD_ENUM, "enum"},
 	{TOY_TOKEN_KEYWORD_EXPORT, "export"},
 	{TOY_TOKEN_KEYWORD_FOR, "for"},
 	{TOY_TOKEN_KEYWORD_FOREACH, "foreach"},

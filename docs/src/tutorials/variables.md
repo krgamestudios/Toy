@@ -18,9 +18,9 @@ A valid name begins with an uppercase or lowercase letter or an underscore[^1], 
 | --- | --- | --- | ---
 | as | class | Bool | true
 | assert | do | Int | false
-| break | export | Float | null
-| const | yield | String |
-| continue || Array |
+| break | enum | Float | null
+| const | export | String |
+| continue | yield | Array |
 | else || Table |
 | for || Function |
 | foreach* || Opaque |
